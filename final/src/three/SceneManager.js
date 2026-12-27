@@ -279,6 +279,69 @@ export class SceneManager {
     this.camera.position.set(center.x + distance, center.y + distance * 0.6, center.z + distance);
     this.controls.target.copy(center);
     this.controls.update();
+    this.controls.saveState(); // resetCamera() returns here
+  }
+
+  // ---- Camera controls (on-screen buttons) ---------------------------
+
+  // Frames the model where it is now, e.g. after exploding or moving parts.
+  fitView() {
+    if (this.modelRoot) this._fitCameraToObject(this.modelRoot);
+  }
+
+  // Back to the last framed view, undoing any orbit, pan or zoom since.
+  resetCamera() {
+    this.controls.reset();
+  }
+
+  // Orbits around the target on the vertical axis. angle is in radians.
+  rotateCamera(angle) {
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    offset.applyAxisAngle(this.camera.up, angle);
+    this.camera.position.copy(this.controls.target).add(offset);
+    this.controls.update();
+  }
+
+  // Slides camera and target together along the screen axes. The step scales
+  // with distance so it feels the same on a tiny part and a large assembly.
+  panCamera(horizontal, vertical) {
+    this.camera.updateMatrixWorld();
+    const right = new THREE.Vector3();
+    const up = new THREE.Vector3();
+    this.camera.matrixWorld.extractBasis(right, up, new THREE.Vector3());
+    const step = this.camera.position.distanceTo(this.controls.target) * 0.08;
+    const offset = right.multiplyScalar(horizontal * step).add(up.multiplyScalar(vertical * step));
+    this.camera.position.add(offset);
+    this.controls.target.add(offset);
+    this.controls.update();
+  }
+
+  // factor < 1 moves closer, factor > 1 moves away. Clamped to the clipping
+  // range so the model can't be zoomed out of existence.
+  zoomCamera(factor) {
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    const distance = THREE.MathUtils.clamp(offset.length() * factor, this.camera.near * 2, this.camera.far / 2);
+    this.camera.position.copy(this.controls.target).add(offset.setLength(distance));
+    this.controls.update();
+  }
+
+  setCameraView(view) {
+    if (!this.modelRoot) return;
+    const direction = {
+      iso: new THREE.Vector3(1, 0.65, 1),
+      front: new THREE.Vector3(0, 0, 1),
+      side: new THREE.Vector3(1, 0, 0),
+      // Not exactly vertical: looking straight along camera.up has no defined
+      // "up" on screen, so OrbitControls could spin the view.
+      top: new THREE.Vector3(0, 1, 0.001),
+    }[view];
+    if (!direction) return;
+    const box = new THREE.Box3().setFromObject(this.modelRoot);
+    const size = box.getSize(new THREE.Vector3());
+    const distance = (Math.max(size.x, size.y, size.z) || 1) * 2.2;
+    box.getCenter(this.controls.target);
+    this.camera.position.copy(this.controls.target).addScaledVector(direction.normalize(), distance);
+    this.controls.update();
   }
 
   _assignSyncIds(root) {

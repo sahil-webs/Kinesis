@@ -28,3 +28,28 @@ export const ScanIcon = (p) => (
 export const CloseIcon = (p) => (
   <svg {...base} width={16} height={16} strokeWidth={1.8} {...p}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
+const small = { ...base, width: 16, height: 16, strokeWidth: 1.8 };
+export const SearchIcon = (p) => (
+  <svg {...small} {...p}><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+);
+export const ChevronIcon = (p) => (
+  <svg {...small} width={12} height={12} {...p}><path d="m9 5 7 7-7 7" /></svg>
+);
+export const PlusIcon = (p) => (
+  <svg {...small} {...p}><path d="M12 5v14M5 12h14" /></svg>
+);
+export const MinusIcon = (p) => (
+  <svg {...small} {...p}><path d="M5 12h14" /></svg>
+);
+export const RotateLeftIcon = (p) => (
+  <svg {...small} {...p}><path d="M4 4v5h5" /><path d="M4.6 9A8 8 0 1 1 4 13.5" /></svg>
+);
+export const RotateRightIcon = (p) => (
+  <svg {...small} {...p}><path d="M20 4v5h-5" /><path d="M19.4 9a8 8 0 1 0 .6 4.5" /></svg>
+);
+export const FitIcon = (p) => (
+  <svg {...small} {...p}><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+);
+export const ResetIcon = (p) => (
+  <svg {...small} {...p}><path d="M3.5 11.5 12 4l8.5 7.5" /><path d="M6 9.5V20h12V9.5" /></svg>
+);

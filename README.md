@@ -15,7 +15,8 @@ An AI-powered, gesture-controlled 3D workspace that runs in the browser. Load a 
 
 | Feature | What it does |
 | --- | --- |
-| **Model** | Import `.obj` / `.stl` files or pick a sample. Browse the part tree and edit part properties. |
+| **Model** | Import `.obj` / `.stl` files or pick a sample. Browse and search the part tree, and view part properties. |
+| **Camera** | One-click Iso, Front, Side and Top views, plus buttons to rotate, pan, zoom, fit and reset. |
 | **Inspect** | Explode view, section cut, and measuring tools. |
 | **AI** | Chat with an assistant that can move, scale and explode parts for you. |
 | **Simulate** | Live simulation of the model with a heatmap view. |

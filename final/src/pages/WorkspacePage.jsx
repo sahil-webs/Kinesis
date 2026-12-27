@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import Viewport from '../features/workspace/Viewport';
 import ObjectTree from '../features/workspace/ObjectTree';
 import PropertiesPanel from '../features/workspace/PropertiesPanel';
+import CameraControls from '../features/workspace/CameraControls';
 import Toolbar from '../features/workspace/Toolbar';
 import Dock from '../features/workspace/Dock';
 import Drawer from '../features/workspace/Drawer';
@@ -275,6 +276,8 @@ export default function WorkspacePage({ onHome }) {
               <ModelActions onLoadFile={handleLoad} onLoadSample={handleLoadSample} />
             </div>
           )}
+
+          {hasModel && sceneManager && !arActive && <CameraControls manager={sceneManager} />}
 
           {measure?.pointCount === 2 && measure.screenA && measure.screenB && (
             <div
